@@ -353,6 +353,7 @@ Map<Integer, String> mapEntries = Map.ofEntries(
 );
 
 map.put("A", 1);
+map.remove("A"); //removes value from map
 map.putIfAbsent("A", 1);
 map.getOrDefault("A", 0);
 map.containsKey("A");
@@ -496,6 +497,41 @@ TreeSet<Pt> ts = new TreeSet<>(cmp);
 PriorityQueue<Pt> customPq = new PriorityQueue<>(cmp);
 ```
 
+### Pair
+
+Use a record as a pair (like C++ `pair<T,U>`). You can make a tuple by adding more components. **(class level)**
+
+```java
+record Pair<A, B>(A first, B second) {}
+```
+
+```java
+// use case
+Pair<Integer, String> p = new Pair<>(1, "one");
+int key = p.first();
+String value = p.second();
+// Whatever component names you declare (here first and second) become accessor methods.
+// You can also use a custom class instead.
+
+// records implement equals/hashCode, so they work as HashMap keys / HashSet elements
+Set<Pair<Integer, Integer>> visited = new HashSet<>();
+visited.add(new Pair<>(0, 1));
+System.out.println(visited.contains(new Pair<>(0, 1)));   // true
+```
+
+Class version, if you cannot use records (class level, must be `static` when nested):
+
+```java
+static class PairC<K, V> {
+    K key;
+    V value;
+    PairC(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+    // Override equals and hashCode if used in HashSet / HashMap
+}
+```
 ---
 
 ## 11. Streams, Lambdas & Optional
